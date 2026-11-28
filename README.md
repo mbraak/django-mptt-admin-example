@@ -9,11 +9,13 @@ model that points into the tree.
 
 ## Run it
 
+Dependencies are managed with [uv](https://docs.astral.sh/uv/).
+
 ```bash
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py seed_catalog      # demo tree, products and an admin user
-python manage.py runserver
+uv sync
+uv run python manage.py migrate
+uv run python manage.py seed_catalog      # demo tree, products and an admin user
+uv run python manage.py runserver
 ```
 
 Then open <http://127.0.0.1:8000/> and follow the link to the category tree in the admin.
@@ -34,9 +36,8 @@ Pass `--reset` to `seed_catalog` to wipe and recreate the demo data.
 The project is configured for [ruff](https://docs.astral.sh/ruff/) in `ruff.toml`.
 
 ```bash
-pip install -r requirements-dev.txt
-ruff check .
-ruff format .
+uv run ruff check .
+uv run ruff format .
 ```
 
 ## Where to look
