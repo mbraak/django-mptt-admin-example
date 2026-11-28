@@ -1,0 +1,19 @@
+[project]
+name = "django-mptt-admin-example"
+version = "0.1.0"
+description = "A minimal Django project showing django-mptt-admin"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "Django>=5.2",
+    "django-mptt>=0.17",
+    "django-mptt-admin>=3.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+]
+
+[tool.uv]
+package = false
