@@ -12,8 +12,26 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "django-stubs>=6.0.9",
+    "mypy>=2.5.0",
     "ruff",
 ]
 
 [tool.uv]
 package = false
+# Install as a plain .pth file; mypy can't follow setuptools' default import hook
+config-settings-package = { django-mptt-admin = { editable_mode = "compat" } }
+
+[tool.uv.sources]
+# Uses whatever branch is checked out in ../django-mptt-admin
+django-mptt-admin = { path = "../django-mptt-admin", editable = true }
+
+[tool.mypy]
+files = ["catalog", "config"]
+check_untyped_defs = true
+# django-mptt has no types; use the stubs from the local django-mptt-admin
+mypy_path = "../django-mptt-admin/stubs"
+plugins = ["mypy_django_plugin.main"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings"
