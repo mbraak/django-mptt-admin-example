@@ -1,4 +1,5 @@
 from decimal import Decimal
+from typing import TypeAlias
 
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
@@ -6,7 +7,10 @@ from django.utils.text import slugify
 
 from catalog.models import Category, Product
 
-TREE = {
+# Category names mapped to their children
+CategoryTree: TypeAlias = "dict[str, CategoryTree]"
+
+TREE: CategoryTree = {
     "Electronics": {
         "Computers": {"Laptops": {}, "Desktops": {}, "Tablets": {}},
         "Phones": {"Smartphones": {}, "Accessories": {}},

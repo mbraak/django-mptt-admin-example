@@ -7,13 +7,27 @@ requires-python = ">=3.10"
 dependencies = [
     "Django>=5.2",
     "django-mptt>=0.17",
-    "django-mptt-admin>=3.0",
+    "django-mptt-admin>=3.1.3",
 ]
 
 [dependency-groups]
 dev = [
+    "django-stubs>=6.0.9",
+    "mypy>=2.5.0",
     "ruff",
 ]
 
 [tool.uv]
 package = false
+# Allow new django-mptt-admin releases right away, even if uv has an exclude-newer cooldown
+exclude-newer-package = { django-mptt-admin = false }
+
+[tool.mypy]
+files = ["catalog", "config"]
+check_untyped_defs = true
+# django-mptt has no types; these stubs are copied from the django-mptt-admin repository
+mypy_path = "stubs"
+plugins = ["mypy_django_plugin.main"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings"
