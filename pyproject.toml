@@ -25,9 +25,8 @@ exclude-newer-package = { django-mptt-admin = false }
 [tool.mypy]
 files = ["catalog", "config"]
 check_untyped_defs = true
-# django-mptt has no types; use the stubs from a local django-mptt-admin checkout
-# (they are not included in the published package)
-mypy_path = "../django-mptt-admin/stubs"
+# django-mptt has no types; these stubs are copied from the django-mptt-admin repository
+mypy_path = "stubs"
 plugins = ["mypy_django_plugin.main"]
 
 [tool.django-stubs]
