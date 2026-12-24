@@ -70,4 +70,4 @@ sent to the tree or the move behaviour.
 
 - Django 6.1
 - django-mptt 0.18
-- django-mptt-admin 3.0
+- django-mptt-admin 3.1.3

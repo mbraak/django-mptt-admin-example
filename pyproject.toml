@@ -7,7 +7,7 @@ requires-python = ">=3.10"
 dependencies = [
     "Django>=5.2",
     "django-mptt>=0.17",
-    "django-mptt-admin>=3.0",
+    "django-mptt-admin>=3.1.3",
 ]
 
 [dependency-groups]
@@ -19,17 +19,14 @@ dev = [
 
 [tool.uv]
 package = false
-# Install as a plain .pth file; mypy can't follow setuptools' default import hook
-config-settings-package = { django-mptt-admin = { editable_mode = "compat" } }
-
-[tool.uv.sources]
-# Uses whatever branch is checked out in ../django-mptt-admin
-django-mptt-admin = { path = "../django-mptt-admin", editable = true }
+# Allow new django-mptt-admin releases right away, even if uv has an exclude-newer cooldown
+exclude-newer-package = { django-mptt-admin = false }
 
 [tool.mypy]
 files = ["catalog", "config"]
 check_untyped_defs = true
-# django-mptt has no types; use the stubs from the local django-mptt-admin
+# django-mptt has no types; use the stubs from a local django-mptt-admin checkout
+# (they are not included in the published package)
 mypy_path = "../django-mptt-admin/stubs"
 plugins = ["mypy_django_plugin.main"]
 
